@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require "sequel"
-require "semantic_logger"
+require "sensible_logging"
 require "sinatra/base"
 require "sinatra/json"
 
@@ -10,17 +10,24 @@ require "sinatra/json"
 DB_CONNECTION_TIMEOUT = 10
 
 require_relative "./lib/loader"
-require_relative "./lib/logging/request_logger"
 
 class App < Sinatra::Base
   use Raven::Rack if defined? Raven
-  use Logging::RequestLogger, exclude_params: []
+  register Sinatra::SensibleLogging
+
+  sensible_logging(
+    logger: Logger.new($stdout),
+    log_tags: [lambda { |req|
+      req.body&.rewind
+      [
+        req.body&.read,
+      ].tap { req.body&.rewind }
+    }],
+  )
 
   configure do
     enable :json
     set :log_level, Logger::DEBUG
-    SemanticLogger.default_level = :debug
-    SemanticLogger.add_appender(io: $stdout, level: :trace)
   end
 
   configure :production, :staging do
@@ -29,7 +36,6 @@ class App < Sinatra::Base
 
   configure :production do
     set :log_level, Logger::INFO
-    SemanticLogger.default_level = :info
   end
 
   get "/" do
