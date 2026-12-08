@@ -13,8 +13,8 @@ describe App do
     let(:cert_serial) { "732e7656424b5d3ca82db606acc580e26d1abca7" }
     let(:cert_subject) { "\/CN=Client" }
     let(:cert_issuer) { "\/CN=Intermediate CA" }
-    let(:x509_valid_from) { "2023-01-01 00:00:00" }
-    let(:x509_valid_to) { "2024-01-01 00:00:00" }
+    let(:cert_valid_since) { "2023-01-01 00:00:00" }
+    let(:cert_expiration) { "2024-01-01 00:00:00" }
     let(:task_id) { "arn:aws:ecs:task_id" }
     let(:authentication_reply) { "This is a reply message" }
     let(:eap_type) { "MSCHAPV2" }
@@ -31,8 +31,8 @@ describe App do
         cert_serial:,
         cert_subject:,
         cert_issuer:,
-        X509_Time_Valid_From: x509_valid_from,
-        X509_Time_Valid_To: x509_valid_to,
+        cert_valid_since: cert_valid_since,
+        cert_expiration: cert_expiration,
         eap_type:,
       }.to_json
     end

@@ -19,8 +19,9 @@ describe App do
           authentication_result:,
           task_id: "arn:aws:ecs:task_id",
           authentication_reply:,
-          X509_Time_Valid_From: x509_valid_from,
-          X509_Time_Valid_To: x509_valid_to,
+          cert_valid_since: cert_valid_since,
+          cert_expiration: cert_expiration,
+
           eap_type: "TLS",
         }.to_json
       end
@@ -29,8 +30,8 @@ describe App do
       let(:cert_issuer) { "Example Issuer" }
       let(:cert_subject) { "Example Subject" }
       let(:cert_serial) { "Example Serial" }
-      let(:x509_valid_from) { "2023-01-01 00:00:00" }
-      let(:x509_valid_to) { "2024-01-01 00:00:00" }
+      let(:cert_valid_since) { "2023-01-01 00:00:00" }
+      let(:cert_expiration) { "2024-01-01 00:00:00" }
       let(:authentication_result) { "Access-Accept" }
       let(:authentication_reply) { "This is a reply message" }
 
